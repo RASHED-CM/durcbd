@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>DURC BD | Next-Generation Software Solutions, Business Suite BD & EDUPULSE</title>
+    <meta name="description" content="Welcome to DURC BD, a forward-thinking software enterprise building high-performance modern tech solutions. Discover Business Suite BD and EDUPULSE.">
+    <meta name="keywords" content="DURC BD, Business Suite BD, EDUPULSE, Business ERP, POS System, Inventory Management, School Management Software, CM Rashed">
+    <meta name="author" content="DURC BD">
+    <link rel="canonical" href="https://durcbd.com/">
+    
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://durcbd.com/">
+    <meta property="og:site_name" content="DURC BD">
+    <meta property="og:title" content="DURC BD | Next-Generation Software Solutions">
+    <meta property="og:description" content="We build scalable digital products that transform business and educational infrastructure. Discover Business Suite BD & EDUPULSE.">
+    <meta property="og:image" content="https://durcbd.com/images/durc-bd-og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="DURC BD | Next-Generation Software Solutions">
+    <meta name="twitter:description" content="Transforming complex data ecosystems into simple, beautiful digital products.">
+    <meta name="twitter:image" content="https://durcbd.com/images/durc-bd-og.png">
+    
+    <script type="application/ld+json">
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Business Suite BD",
+        "operatingSystem": "All Cloud Platforms",
+        "applicationCategory": "BusinessApplication, ERPApplication",
+        "description": "All-in-one unified business operations platform integrating Sales, POS, Inventory, Customer Management, Staff Attendance, and real-time website control.",
+        "offers": {
+          "@type": "Offer",
+          "priceCurrency": "USD",
+          "price": "Contact for Pricing"
+        },
+        "author": {
+          "@type": "Organization",
+          "name": "DURC BD",
+          "url": "https://durcbd.com/"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "EDUPULSE",
+        "operatingSystem": "All Cloud Platforms",
+        "applicationCategory": "EducationalApplication, BusinessApplication",
+        "description": "Comprehensive school and campus ecosystem engineered to manage administrative records, digital classrooms, and live analytical institutional reporting.",
+        "offers": {
+          "@type": "Offer",
+          "priceCurrency": "USD",
+          "price": "Contact for Pricing"
+        },
+        "author": {
+          "@type": "Organization",
+          "name": "DURC BD",
+          "url": "https://durcbd.com/"
+        }
+      }
+    ]
+    </script>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#030712',
+                            card: '#0B1120',
+                            accent: '#3B82F6',
+                            emerald: '#10B981'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <style>
+        /* Smooth Modern Canvas Layout Scrolling Elements */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #030712; }
+        ::-webkit-scrollbar-thumb { background: #1F2937; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3B82F6; }
+        
+        #canvas-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Micro Interactive Glow Transforms */
+        .premium-glow {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .premium-glow:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.08);
+            border-color: rgba(59, 130, 246, 0.25);
+        }
+
+        /* Modern Dashboard UI Animations */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 0.8; }
+            50% { transform: scale(1.05); opacity: 0.4; }
+            100% { transform: scale(0.95); opacity: 0.8; }
+        }
+        .animate-pulse-slow {
+            animation: pulse-ring 3s infinite ease-in-out;
+        }
+
+        /* Interactive App Custom Cursor Logic */
+        @media (min-width: 768px) {
+            body { cursor: none; }
+            #custom-cursor {
+                width: 6px;
+                height: 6px;
+                background-color: #3B82F6;
+                border-radius: 50%;
+                position: fixed;
+                transform: translate(-50%, -50%);
+                pointer-events: none;
+                z-index: 9999;
+                transition: width 0.2s, height 0.2s, background-color 0.2s;
+            }
+            #custom-cursor-blur {
+                width: 40px;
+                height: 40px;
+                border: 1px solid rgba(59, 130, 246, 0.25);
+                border-radius: 50%;
+                position: fixed;
+                transform: translate(-50%, -50%);
+                pointer-events: none;
+                z-index: 9998;
+                transition: transform 0.06s ease-out, width 0.2s, height 0.2s, background-color 0.2s;
+            }
+            body.cursor-hover #custom-cursor {
+                width: 4px;
+                height: 4px;
+                background-color: #10B981;
+            }
+            body.cursor-hover #custom-cursor-blur {
+                width: 56px;
+                height: 56px;
+                background-color: rgba(16, 185, 129, 0.04);
+                border-color: rgba(16, 185, 129, 0.6);
+            }
+        }
+    </style>
+</head>
+<body class="bg-brand-dark text-gray-200 font-sans overflow-x-hidden antialiased selection:bg-blue-600/30 selection:text-white">
+
+    <div id="custom-cursor" class="hidden md:block"></div>
+    <div id="custom-cursor-blur" class="hidden md:block"></div>
+
+    <nav class="fixed top-0 w-full z-50 bg-brand-dark/75 backdrop-blur-xl border-b border-gray-900" aria-label="Global Navigation">
+        <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2.5 text-xl font-black tracking-tighter text-white hover-target">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center shadow-lg shadow-blue-600/20">
+                    <span class="text-sm font-black text-white">D</span>
+                </div>
+                DURC <span class="text-blue-500">BD</span>
+            </a>
+            <div class="hidden md:flex space-x-8 text-xs font-semibold tracking-widest uppercase text-gray-400">
+                <a href="#vision" class="hover:text-blue-400 transition-colors hover-target">Our Vision</a>
+                <a href="#products" class="hover:text-blue-400 transition-colors hover-target">Products</a>
+                <a href="#why-us" class="hover:text-blue-400 transition-colors hover-target">Why DURC</a>
+                <a href="#contact" class="hover:text-blue-400 transition-colors hover-target">Contact</a>
+            </div>
+            <a href="#contact" class="bg-gray-900 hover:bg-gray-800 text-white border border-gray-800 px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all hover-target">
+                Request Demo
+            </a>
+        </div>
+    </nav>
+
+    <header class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <div id="canvas-container"></div>
+        
+        <div class="relative z-10 max-w-5xl mx-auto px-6 text-center w-full" data-aos="fade-up" data-aos-duration="1000">
+            <span class="inline-flex items-center gap-2 bg-blue-500/10 text-blue-400 border border-blue-500/20 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest mb-6">
+                <span class="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse"></span> Next-Generation Enterprise Systems
+            </span>
+            <h1 class="text-4xl sm:text-7xl font-black tracking-tight text-white mb-8 max-w-4xl mx-auto leading-none">
+                We Engineer Software That <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-400 to-emerald-400">Powers Modern Operations</span>
+            </h1>
+            <p class="text-base sm:text-xl text-gray-400 max-w-2xl mx-auto mb-12 leading-relaxed font-light">
+                At <strong>DURC BD</strong>, we build clean, high-performance web products, enterprise platforms, and intelligence stacks from the ground up to solve complex modern workflows.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4 max-w-md mx-auto">
+                <a href="#products" class="bg-blue-600 hover:bg-blue-700 text-white text-center px-8 py-4 rounded-xl font-bold text-xs uppercase tracking-wider transition-all shadow-lg shadow-blue-600/30 hover-target">
+                    Discover Our Products
+                </a>
+                <a href="#vision" class="bg-gray-900/60 hover:bg-gray-800 text-white text-center px-8 py-4 rounded-xl font-bold text-xs uppercase tracking-wider transition-all border border-gray-800 backdrop-blur-sm hover-target">
+                    Learn More
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section id="vision" class="py-24 max-w-5xl mx-auto px-6 relative z-10">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+            <div class="md:col-span-5" data-aos="fade-right">
+                <span class="text-xs font-bold tracking-widest text-blue-500 uppercase block mb-2">The Startup Creed</span>
+                <h2 class="text-3xl font-extrabold text-white mb-6">Built for Reliability, Scaled for Efficiency.</h2>
+                <p class="text-gray-400 leading-relaxed">
+                    We don't settle for bloated systems or default templates. Our engineering core builds proprietary workflows designed specifically around real-world user metrics to maximize utility and drastically cut down operational delays.
+                </p>
+            </div>
+            <div class="md:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6" data-aos="fade-left">
+                <div class="p-8 rounded-2xl bg-brand-card border border-gray-800/60 premium-glow">
+                    <div class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 mb-6">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    <h3 class="font-bold text-white text-lg mb-2">Architectural Integrity</h3>
+                    <p class="text-gray-400 text-xs leading-relaxed">Every application layout is hand-coded to ensure zero operational bloat and maximum rendering speeds.</p>
+                </div>
+                <div class="p-8 rounded-2xl bg-brand-card border border-gray-800/60 premium-glow">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mb-6">
+                        <i class="fas fa-shield-halved"></i>
+                    </div>
+                    <h3 class="font-bold text-white text-lg mb-2">Absolute Security</h3>
+                    <p class="text-gray-400 text-xs leading-relaxed">Advanced relational access layers designed explicitly to preserve data privacy and structure alignment.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="products" class="py-32 bg-[#060B16] border-t border-b border-gray-900 relative z-10">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-20" data-aos="fade-up">
+                <span class="text-xs font-bold tracking-widest text-emerald-400 uppercase block mb-2">Active Ecosystem Matrix</span>
+                <h2 class="text-3xl md:text-4xl font-black text-white mb-4">Our Enterprise Software Products</h2>
+                <p class="text-gray-400 text-sm">We focus engineering pipelines into specific high-impact software systems. Discover our live operating solutions.</p>
+            </div>
+
+            <div class="space-y-12">
+                <div class="bg-brand-card border border-blue-500/30 rounded-3xl p-8 lg:p-12 shadow-2xl relative overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-12 items-center" data-aos="fade-up">
+                    <div class="absolute top-0 right-0 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                    <div class="absolute bottom-0 left-0 w-80 h-80 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                    
+                    <div class="lg:col-span-7 relative z-10">
+                        <span class="inline-flex items-center gap-1.5 bg-blue-500/10 text-blue-400 border border-blue-500/20 px-3 py-1 rounded-md text-[10px] font-mono font-bold uppercase tracking-wider mb-6">
+                            <span class="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse"></span> ENTERPRISE OS
+                        </span>
+                        <h3 class="text-3xl font-black text-white tracking-tight mb-4 flex items-center gap-3">
+                            Business Suite BD <span class="text-xs font-normal tracking-widest text-gray-500 uppercase font-mono">v1.0</span>
+                        </h3>
+                        <p class="text-gray-300 text-sm leading-relaxed mb-6 font-light">
+                            <strong>Business Suite BD</strong> unifies complex business operations into a single, high-performance platform. It eliminates fragmented software by integrating Admin, User, and Staff support for Sales, Inventory, POS, Customer Management, and Staff Attendance alongside a real-time web engine—all managed from one central control panel.
+                        </p>
+                        
+                        <ul class="space-y-3 text-xs text-gray-400 mb-8">
+                            <li class="flex items-center gap-2.5"><i class="fas fa-check text-blue-400 text-[10px]"></i> All-in-One Control Panel for Sales, Inventory, POS & Staff</li>
+                            <li class="flex items-center gap-2.5"><i class="fas fa-check text-blue-400 text-[10px]"></i> Integrated Multi-Role Portals (Admin, Users & Staff Support)</li>
+                            <li class="flex items-center gap-2.5"><i class="fas fa-check text-blue-400 text-[10px]"></i> Real-Time Website Engine Managed Without External CMS</li>
+                        </ul>
+
+                        <div class="flex flex-wrap gap-4">
+                            <a href="#contact" class="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-all shadow-lg shadow-blue-500/20 hover-target">
+                                Request Demo
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 relative z-10 flex justify-center">
+                        <div class="w-full bg-gradient-to-b from-[#0e172a] to-[#090d16] border border-blue-500/20 p-5 rounded-2xl shadow-2xl backdrop-blur-md relative overflow-hidden group">
+                            <div class="absolute -top-12 -right-12 w-32 h-32 bg-blue-500/20 rounded-full blur-2xl group-hover:bg-blue-500/30 transition-all"></div>
+                            
+                            <div class="flex items-center justify-between border-b border-gray-800 pb-3.5 mb-4">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-6 h-6 rounded-lg bg-blue-600/20 border border-blue-500/40 flex items-center justify-center text-blue-400 text-xs">
+                                        <i class="fas fa-chart-line"></i>
+                                    </div>
+                                    <span class="text-xs font-bold text-white tracking-wide">Business Suite Analytics</span>
+                                </div>
+                                <span class="inline-flex items-center gap-1.5 text-[10px] bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2 py-0.5 rounded-full font-medium">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> System Live
+                                </span>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3 mb-4">
+                                <div class="p-3 bg-gray-900/80 border border-gray-800/80 rounded-xl hover:border-blue-500/30 transition-colors">
+                                    <div class="text-gray-400 text-[10px] uppercase tracking-wider font-semibold">Total Revenue</div>
+                                    <div class="text-lg font-black text-white mt-1">$48,290.00</div>
+                                    <div class="text-[10px] text-emerald-400 flex items-center gap-1 mt-1 font-medium">
+                                        <i class="fas fa-arrow-trend-up"></i> +14.2% this month
+                                    </div>
+                                </div>
+                                <div class="p-3 bg-gray-900/80 border border-gray-800/80 rounded-xl hover:border-blue-500/30 transition-colors">
+                                    <div class="text-gray-400 text-[10px] uppercase tracking-wider font-semibold">Active Orders</div>
+                                    <div class="text-lg font-black text-white mt-1">1,284</div>
+                                    <div class="text-[10px] text-blue-400 flex items-center gap-1 mt-1 font-medium">
+                                        <i class="fas fa-check-circle"></i> 99.4% Completed
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="space-y-2">
+                                <div class="text-[10px] font-bold uppercase tracking-wider text-gray-500 px-1">Live Operational Modules</div>
+                                
+                                <div class="p-2.5 bg-gray-900/40 border border-gray-800/50 rounded-lg flex items-center justify-between hover:bg-gray-800/40 transition-colors">
+                                    <div class="flex items-center gap-2.5">
+                                        <div class="w-7 h-7 rounded-md bg-blue-500/10 text-blue-400 flex items-center justify-center text-xs">
+                                            <i class="fas fa-cash-register"></i>
+                                        </div>
+                                        <div>
+                                            <div class="text-xs font-semibold text-gray-200">POS & Sales Engine</div>
+                                            <div class="text-[9px] text-gray-500">Real-time terminal sync</div>
+                                        </div>
+                                    </div>
+                                    <span class="text-[10px] font-bold text-gray-300 bg-gray-800 px-2 py-0.5 rounded">Active</span>
+                                </div>
+
+                                <div class="p-2.5 bg-gray-900/40 border border-gray-800/50 rounded-lg flex items-center justify-between hover:bg-gray-800/40 transition-colors">
+                                    <div class="flex items-center gap-2.5">
+                                        <div class="w-7 h-7 rounded-md bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-xs">
+                                            <i class="fas fa-boxes-stacked"></i>
+                                        </div>
+                                        <div>
+                                            <div class="text-xs font-semibold text-gray-200">Inventory Management</div>
+                                            <div class="text-[9px] text-gray-500">Auto-stock balancer</div>
+                                        </div>
+                                    </div>
+                                    <span class="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded">Optimized</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-brand-card border border-gray-800 rounded-3xl p-8 lg:p-12 shadow-2xl relative overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-12 items-center" data-aos="fade-up">
+                    <div class="absolute top-0 right-0 w-80 h-80 bg-blue-500/5 rounded-full blur-3xl pointer-events-none"></div>
+                    <div class="absolute bottom-0 left-0 w-80 h-80 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none"></div>
+                    
+                    <div class="lg:col-span-7 relative z-10">
+                        <span class="inline-flex items-center gap-1.5 bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-3 py-1 rounded-md text-[10px] font-mono font-bold uppercase tracking-wider mb-6">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> FLAGSHIP PRODUCT
+                        </span>
+                        <h3 class="text-3xl font-black text-white tracking-tight mb-4 flex items-center gap-3">
+                            EDUPULSE <span class="text-xs font-normal tracking-widest text-gray-500 uppercase font-mono">v2.4</span>
+                        </h3>
+                        <p class="text-gray-300 text-sm leading-relaxed mb-6 font-light">
+                            <strong>EDUPULSE</strong> is a modern, unified campus automation and management engine designed to consolidate educational operations. It bridges administration, secure record logging, financial bookkeeping, and classroom tracking into one seamlessly fast responsive interface.
+                        </p>
+                        
+                        <ul class="space-y-3 text-xs text-gray-400 mb-8">
+                            <li class="flex items-center gap-2.5"><i class="fas fa-check text-emerald-400 text-[10px]"></i> Cloud Record Vault System Architecture</li>
+                            <li class="flex items-center gap-2.5"><i class="fas fa-check text-emerald-400 text-[10px]"></i> Live Analytical Fee & Payroll Balancers</li>
+                            <li class="flex items-center gap-2.5"><i class="fas fa-check text-emerald-400 text-[10px]"></i> Integrated Multi-User Profile Portals</li>
+                        </ul>
+
+                        <div class="flex flex-wrap gap-4">
+                            <a href="#contact" class="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-all shadow-lg shadow-blue-500/20 hover-target">
+                                Schedule Product Tour
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 relative z-10 flex justify-center">
+                        <div class="w-full bg-gradient-to-b from-[#0e172a] to-[#090d16] border border-emerald-500/20 p-5 rounded-2xl shadow-2xl backdrop-blur-md relative overflow-hidden group">
+                            <div class="absolute -top-12 -right-12 w-32 h-32 bg-emerald-500/10 rounded-full blur-2xl group-hover:bg-emerald-500/20 transition-all"></div>
+                            
+                            <div class="flex items-center justify-between border-b border-gray-800 pb-3.5 mb-4">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-6 h-6 rounded-lg bg-emerald-600/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 text-xs">
+                                        <i class="fas fa-graduation-cap"></i>
+                                    </div>
+                                    <span class="text-xs font-bold text-white tracking-wide">Campus Operations Hub</span>
+                                </div>
+                                <span class="inline-flex items-center gap-1.5 text-[10px] bg-blue-500/10 text-blue-400 border border-blue-500/20 px-2 py-0.5 rounded-full font-medium">
+                                    <i class="fas fa-shield-halved text-[9px]"></i> Encrypted
+                                </span>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3 mb-4">
+                                <div class="p-3 bg-gray-900/80 border border-gray-800/80 rounded-xl hover:border-emerald-500/30 transition-colors">
+                                    <div class="text-gray-400 text-[10px] uppercase tracking-wider font-semibold">Active Students</div>
+                                    <div class="text-lg font-black text-white mt-1">3,850</div>
+                                    <div class="text-[10px] text-emerald-400 flex items-center gap-1 mt-1 font-medium">
+                                        <i class="fas fa-user-check"></i> 98.6% Attendance
+                                    </div>
+                                </div>
+                                <div class="p-3 bg-gray-900/80 border border-gray-800/80 rounded-xl hover:border-emerald-500/30 transition-colors">
+                                    <div class="text-gray-400 text-[10px] uppercase tracking-wider font-semibold">Fee Collections</div>
+                                    <div class="text-lg font-black text-white mt-1">99.8%</div>
+                                    <div class="text-[10px] text-blue-400 flex items-center gap-1 mt-1 font-medium">
+                                        <i class="fas fa-bolt"></i> Instant Settlement
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="space-y-2">
+                                <div class="text-[10px] font-bold uppercase tracking-wider text-gray-500 px-1">Campus System Performance</div>
+                                
+                                <div class="p-2.5 bg-gray-900/40 border border-gray-800/50 rounded-lg flex items-center justify-between hover:bg-gray-800/40 transition-colors">
+                                    <div class="flex items-center gap-2.5">
+                                        <div class="w-7 h-7 rounded-md bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-xs">
+                                            <i class="fas fa-server"></i>
+                                        </div>
+                                        <div>
+                                            <div class="text-xs font-semibold text-gray-200">Database Response</div>
+                                            <div class="text-[9px] text-gray-500">Sub-14ms latency</div>
+                                        </div>
+                                    </div>
+                                    <span class="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded">Fast</span>
+                                </div>
+
+                                <div class="p-2.5 bg-gray-900/40 border border-gray-800/50 rounded-lg flex items-center justify-between hover:bg-gray-800/40 transition-colors">
+                                    <div class="flex items-center gap-2.5">
+                                        <div class="w-7 h-7 rounded-md bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-xs">
+                                            <i class="fas fa-cloud-check"></i>
+                                        </div>
+                                        <div>
+                                            <div class="text-xs font-semibold text-gray-200">Cloud Sync Vault</div>
+                                            <div class="text-[9px] text-gray-500">Automatic backup live</div>
+                                        </div>
+                                    </div>
+                                    <span class="text-[10px] font-bold text-blue-400 bg-blue-500/10 border border-blue-500/20 px-2 py-0.5 rounded">100% Uptime</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="why-us" class="py-24 max-w-5xl mx-auto px-6 relative z-10">
+        <div class="text-center max-w-2xl mx-auto mb-16" data-aos="fade-up">
+            <span class="text-xs font-bold tracking-widest text-blue-500 uppercase block mb-2">Enterprise Advantages</span>
+            <h2 class="text-3xl font-extrabold text-white">Why Work With DURC BD?</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6" data-aos="fade-up" data-aos-delay="100">
+            <div class="bg-brand-card/60 border border-gray-800/80 p-6 rounded-2xl premium-glow">
+                <h4 class="font-bold text-white mb-2 text-base">Engineered to Order</h4>
+                <p class="text-gray-400 text-xs leading-relaxed">We bypass generic software blocks to assemble streamlined internal solutions perfectly matching your corporate logic requirements.</p>
+            </div>
+            <div class="bg-brand-card/60 border border-gray-800/80 p-6 rounded-2xl premium-glow">
+                <h4 class="font-bold text-white mb-2 text-base">Direct Search Optimization</h4>
+                <p class="text-gray-400 text-xs leading-relaxed">Every public layout web infrastructure we deploy contains full structured markup protocols ensuring extreme ranking visibility maps.</p>
+            </div>
+            <div class="bg-brand-card/60 border border-gray-800/80 p-6 rounded-2xl premium-glow">
+                <h4 class="font-bold text-white mb-2 text-base">Continuous Support Lifecycle</h4>
+                <p class="text-gray-400 text-xs leading-relaxed">Our release structures don't finish at build deployment. We actively maintain ecosystem patches to handle growing transaction scales.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-24 bg-gradient-to-r from-blue-950/10 via-[#060B16] to-indigo-950/10 border-t border-b border-gray-900 relative z-10">
+        <div class="max-w-xl mx-auto px-6 text-center">
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 mb-6" data-aos="zoom-in">
+                <i class="fas fa-paper-plane text-blue-400 text-xl"></i>
+            </div>
+            <h2 class="text-3xl font-black text-white mb-4" data-aos="fade-up">Scale Your Institutional Workflow</h2>
+            <p class="text-gray-400 text-sm mb-10 leading-relaxed" data-aos="fade-up" data-aos-delay="50">
+                Ready to optimize your organization with **Business Suite BD**, **EDUPULSE**, or coordinate a custom software build with our engineering team? Reach out via our direct communication channel below.
+            </p>
+            
+            <div class="p-6 rounded-2xl bg-brand-card border border-gray-800 shadow-2xl mx-auto" data-aos="fade-up" data-aos-delay="100">
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-6">
+                    <div class="text-left px-2">
+                        <div class="text-xs uppercase font-bold text-gray-500 tracking-wider">Enterprise Inquiries</div>
+                        <div class="text-sm font-bold text-white mt-0.5">Secure Link Channel Available</div>
+                    </div>
+                    <a href="https://wa.me/8801727594328" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white px-6 py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-lg shadow-blue-500/20 hover-target">
+                        <i class="fab fa-whatsapp text-sm"></i> Chat with Our Team
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-black/30 relative z-10 border-t border-gray-900">
+        <div class="max-w-5xl mx-auto px-6 py-14 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="text-center sm:text-left">
+                <div class="font-extrabold text-white tracking-wide flex items-center justify-center sm:justify-start gap-2">
+                    <div class="w-4 h-4 rounded bg-blue-600 flex items-center justify-center text-[8px] font-black">D</div>
+                    DURC BD
+                </div>
+                <p class="text-gray-500 text-xs mt-1">&copy; 2026 DURC BD Corporation. All Architecture Rights Reserved.</p>
+            </div>
+            <div class="text-gray-500 text-xs font-mono">
+                Powered by High-Performance Architecture
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ once: true, duration: 750 });
+
+        // Custom Cursor Alignment Mechanics
+        const cursorDot = document.getElementById('custom-cursor');
+        const cursorBlur = document.getElementById('custom-cursor-blur');
+        
+        if (cursorDot && cursorBlur) {
+            document.addEventListener('mousemove', (e) => {
+                cursorDot.style.left = e.clientX + 'px';
+                cursorDot.style.top = e.clientY + 'px';
+                cursorBlur.style.left = e.clientX + 'px';
+                cursorBlur.style.top = e.clientY + 'px';
+            });
+
+            const interactiveElements = document.querySelectorAll('.hover-target, a, button, input, [role="button"]');
+            interactiveElements.forEach(element => {
+                element.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+                element.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+            });
+        }
+
+        // WebGL Space Graphing Engine Background
+        const container = document.getElementById('canvas-container');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.z = 5;
+
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        container.appendChild(renderer.domElement);
+
+        const particleCount = 90;
+        const geometry = new THREE.BufferGeometry();
+        const positions = new Float32Array(particleCount * 3);
+
+        for (let i = 0; i < particleCount * 3; i++) {
+            positions[i] = (Math.random() - 0.5) * 10;
+        }
+
+        geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+        const material = new THREE.PointsMaterial({
+            size: 0.035,
+            color: 0x3B82F6, 
+            transparent: true,
+            opacity: 0.35,
+            blending: THREE.AdditiveBlending
+        });
+
+        const particleMesh = new THREE.Points(geometry, material);
+        scene.add(particleMesh);
+
+        let mouseX = 0, mouseY = 0;
+        document.addEventListener('mousemove', (e) => {
+            mouseX = (e.clientX / window.innerWidth) - 0.5;
+            mouseY = (e.clientY / window.innerHeight) - 0.5;
+        });
+
+        const clock = new THREE.Clock();
+        const animate = () => {
+            const elapsedTime = clock.getElapsedTime();
+            particleMesh.rotation.y = elapsedTime * 0.015;
+            particleMesh.rotation.x = elapsedTime * 0.008;
+            particleMesh.position.x = mouseX * 0.2;
+            particleMesh.position.y = -mouseY * 0.2;
+
+            renderer.render(scene, camera);
+            requestAnimationFrame(animate);
+        };
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>CM Rashed | Full-Stack Software Developer Portfolio</title>
+    <meta name="description" content="Official portfolio of CM Rashed, a professional Full-Stack Software Developer specializing in clean, ultra-fast web and desktop applications using JavaScript, TypeScript, PHP, Next.js, and Laravel.">
+    <meta name="keywords" content="CM Rashed, Rashed Uddin CM, Full Stack Developer, Software Engineer, JavaScript Developer, PHP Developer, Laravel, NextJS, Web Developer Bangladesh, Portfolio">
+    <meta name="author" content="CM Rashed">
+    <link rel="canonical" href="http://cmrashed.com/">
+    
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="http://cmrashed.com/">
+    <meta property="og:site_name" content="CM Rashed Portfolio">
+    <meta property="og:title" content="CM Rashed | Full-Stack Software Developer">
+    <meta property="og:description" content="Hi, I'm CM Rashed. I build clean, high-performance web, mobile, and desktop applications from scratch. Let's work together.">
+    <meta property="og:image" content="https://cmrashed.com/cm-rashed-software-developer.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/png">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="CM Rashed | Full-Stack Software Developer">
+    <meta name="twitter:description" content="Hi, I'm CM Rashed. I build clean, high-performance web, mobile, and desktop applications from scratch.">
+    <meta name="twitter:image" content="https://cmrashed.com/cm-rashed-software-developer.png">
+    
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      "mainEntity": {
+        "@type": "Person",
+        "name": "CM Rashed",
+        "image": "https://cmrashed.com/cm-rashed-software-developer.png",
+        "description": "Professional Full-Stack Software Developer specializing in clean, ultra-fast applications using JavaScript, TypeScript, PHP, Next.js, and Laravel.",
+        "jobTitle": "Full-Stack Software Developer",
+        "url": "http://cmrashed.com/",
+        "address": {
+          "@type": "PostalAddress",
+          "addressRegion": "Chittagong Division",
+          "addressCountry": "BD"
+        },
+        "knowsAbout": [
+          "JavaScript",
+          "TypeScript",
+          "PHP",
+          "Next.js",
+          "Laravel",
+          "React",
+          "Node.js",
+          "Full-Stack Development",
+          "Software Engineering"
+        ]
+      }
+    }
+    </script>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#060B16',
+                            card: '#0F1626',
+                            accent: '#2563EB'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <style>
+        /* Premium custom scrollbar styling */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #060B16; }
+        ::-webkit-scrollbar-thumb { background: #1E293B; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #2563EB; }
+        
+        #canvas-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Fluid UX cards interaction */
+        .premium-glow {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .premium-glow:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 32px rgba(37, 99, 235, 0.12);
+            border-color: rgba(37, 99, 235, 0.3);
+        }
+
+        /* Micro-interactive custom desktop cursor alignment */
+        @media (min-width: 768px) {
+            body { cursor: none; }
+            #custom-cursor {
+                width: 8px;
+                height: 8px;
+                background-color: #2563EB;
+                border-radius: 50%;
+                position: fixed;
+                transform: translate(-50%, -50%);
+                pointer-events: none;
+                z-index: 9999;
+                transition: width 0.2s, height 0.2s, background-color 0.2s;
+            }
+            #custom-cursor-blur {
+                width: 36px;
+                height: 36px;
+                border: 1px solid rgba(37, 99, 235, 0.3);
+                border-radius: 50%;
+                position: fixed;
+                transform: translate(-50%, -50%);
+                pointer-events: none;
+                z-index: 9998;
+                transition: transform 0.08s ease-out, width 0.2s, height 0.2s, background-color 0.2s;
+            }
+            body.cursor-hover #custom-cursor {
+                width: 4px;
+                height: 4px;
+                background-color: #60A5FA;
+            }
+            body.cursor-hover #custom-cursor-blur {
+                width: 52px;
+                height: 52px;
+                background-color: rgba(37, 99, 235, 0.06);
+                border-color: rgba(37, 99, 235, 0.7);
+            }
+        }
+    </style>
+</head>
+<body class="bg-brand-dark text-gray-200 font-sans overflow-x-hidden antialiased selection:bg-blue-600/30 selection:text-white">
+
+    <div id="custom-cursor" class="hidden md:block"></div>
+    <div id="custom-cursor-blur" class="hidden md:block"></div>
+
+    <nav class="fixed top-0 w-full z-50 bg-brand-dark/80 backdrop-blur-md border-b border-gray-800/40" aria-label="Main Navigation">
+        <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#" class="text-xl font-black tracking-wider text-white hover-target" aria-label="CM Rashed Home">
+                CM <span class="text-blue-500">RASHED</span>
+            </a>
+            <div class="hidden md:flex space-x-8 text-xs font-semibold tracking-widest uppercase text-gray-400">
+                <a href="#about" class="hover:text-blue-400 transition-colors hover-target">About Me</a>
+                <a href="#skills" class="hover:text-blue-400 transition-colors hover-target">My Skills</a>
+                <a href="#projects" class="hover:text-blue-400 transition-colors hover-target">Projects</a>
+                <a href="#resume" class="hover:text-blue-400 transition-colors hover-target">Resume</a>
+            </div>
+            <a href="https://wa.me/8801727594328" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 shadow-lg shadow-blue-600/20 hover-target" aria-label="Contact CM Rashed via WhatsApp">
+                <i class="fab fa-whatsapp text-sm" aria-hidden="true"></i> Let's Connect
+            </a>
+        </div>
+    </nav>
+
+    <header class="relative min-h-screen flex items-center justify-center pt-24 overflow-hidden">
+        <div id="canvas-container"></div>
+        
+        <div class="relative z-10 max-w-5xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center w-full" data-aos="fade-up" data-aos-duration="1000">
+            
+            <div class="lg:col-span-7 text-left order-2 lg:order-1">
+                <span class="inline-flex items-center gap-2 bg-blue-500/10 text-blue-400 border border-blue-500/20 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest mb-6">
+                    <span class="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse"></span> Available for Freelance & Contracts
+                </span>
+                <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-white mb-6 leading-tight">
+                    Building High-Performance <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-blue-500 to-indigo-400">Web Applications</span>
+                </h1>
+                <p class="text-base sm:text-lg text-gray-300 max-w-xl mb-10 leading-relaxed font-light">
+                    Hi, I'm <strong>CM Rashed</strong>. I am a professional full-stack software developer who specializes in creating fast, scalable, and secure applications. I focus on writing clean, efficient code that helps businesses scale beautifully.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-start gap-4">
+                    <a href="#projects" class="bg-blue-600 hover:bg-blue-700 text-white text-center px-8 py-3.5 rounded-xl font-bold text-xs uppercase tracking-wider transition-all shadow-lg shadow-blue-600/30 hover-target">
+                        Explore My Work
+                    </a>
+                    <a href="#resume" class="bg-gray-900/60 hover:bg-gray-800 text-white text-center px-8 py-3.5 rounded-xl font-bold text-xs uppercase tracking-wider transition-all border border-gray-800 backdrop-blur-sm hover-target">
+                        Download My CV
+                    </a>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5 flex justify-center order-1 lg:order-2">
+                <div class="relative group">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-blue-600 to-indigo-600 rounded-full blur-2xl opacity-20 group-hover:opacity-40 transition-opacity duration-700"></div>
+                    <div class="absolute -inset-2 rounded-full bg-gradient-to-r from-blue-500 via-sky-400 to-indigo-500 p-[1.5px] animate-[spin_10s_linear_infinite] opacity-60">
+                        <div class="w-full h-full bg-brand-dark rounded-full"></div>
+                    </div>
+                    
+                    <div class="relative w-64 h-64 sm:w-72 sm:h-72 rounded-full overflow-hidden p-2 bg-brand-card/80 border border-gray-800/80 backdrop-blur-md">
+                        <img src="cm-rashed-software-developer.png" 
+                             alt="CM Rashed - Professional Full-Stack Software Developer Portrait" 
+                             loading="eager"
+                             decoding="async"
+                             class="w-full h-full object-cover rounded-full filter grayscale-[10%] group-hover:grayscale-0 transition-all duration-500 object-top">
+                    </div>
+                    
+                    <div class="absolute -bottom-2 -right-2 bg-brand-card/90 border border-gray-700/60 text-[10px] font-mono tracking-wider px-3 py-2 rounded-lg text-blue-400 shadow-2xl flex items-center gap-1.5 backdrop-blur-sm">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping" aria-hidden="true"></span> OPEN FOR PROJECTS
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <section id="about" class="py-24 max-w-5xl mx-auto px-6 relative z-10">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+            <main class="md:col-span-6" data-aos="fade-right">
+                <span class="text-xs font-bold tracking-widest text-blue-500 uppercase block mb-2">About Me</span>
+                <h2 class="text-3xl font-extrabold text-white mb-6">Clean Logic. Maintainable Software.</h2>
+                <p class="text-gray-400 leading-relaxed mb-4">
+                    As a dedicated **Software Developer**, I build modern solutions that prioritize clean architecture, exceptional speed, and long-term stability. I don't just rely on default templates; I build exactly what your project needs to look beautiful and function flawlessly.
+                </p>
+                <p class="text-gray-400 leading-relaxed">
+                    Whether designing lightning-fast user interfaces or creating robust backend APIs, my goal is always to deliver software that is highly scalable, naturally search-engine friendly, and easy to maintain.
+                </p>
+            </main>
+            <div class="md:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4" data-aos="fade-left">
+                <div class="p-6 rounded-xl bg-brand-card border border-gray-800/60 premium-glow">
+                    <i class="fas fa-laptop-code text-blue-400 text-2xl mb-4" aria-hidden="true"></i>
+                    <h3 class="font-bold text-white text-base mb-1">Custom Frontend Development</h3>
+                    <p class="text-gray-400 text-xs leading-relaxed">Responsive layouts built with modern standards for perfect rendering speed and UX.</p>
+                </div>
+                <div class="p-6 rounded-xl bg-brand-card border border-gray-800/60 premium-glow">
+                    <i class="fas fa-database text-indigo-400 text-2xl mb-4" aria-hidden="true"></i>
+                    <h3 class="font-bold text-white text-base mb-1">Robust Backend & Database</h3>
+                    <p class="text-gray-400 text-xs leading-relaxed">Secure data structures and high-speed custom APIs tailored to process your application traffic.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="py-24 bg-[#0A101E] border-t border-b border-gray-900 relative z-10">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16" data-aos="fade-up">
+                <h2 class="text-2xl md:text-3xl font-extrabold text-white mb-3">Core Technical Skills</h2>
+                <p class="text-gray-400 text-sm">The languages, frameworks, and tools I use to bring stable live products to life.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-brand-card border border-gray-800/60 p-6 rounded-xl premium-glow" data-aos="fade-up">
+                    <h3 class="font-bold text-white mb-4 text-sm uppercase tracking-wider flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-500" aria-hidden="true"></span> Core Languages
+                    </h3>
+                    <div class="flex flex-wrap gap-2 text-xs font-mono text-gray-400">
+                        <span class="bg-brand-dark px-2.5 py-1 rounded border border-gray-800 text-amber-400 font-bold">JavaScript</span>
+                        <span class="bg-brand-dark px-2.5 py-1 rounded border border-gray-800 text-blue-400 font-bold">TypeScript</span>
+                        <span class="bg-brand-dark px-2.5 py-1 rounded border border-gray-800 text-indigo-400 font-bold">PHP</span>
+                    </div>
+                </div>
+
+                <div class="bg-brand-card border border-gray-800/60 p-6 rounded-xl premium-glow" data-aos="fade-up" data-aos-delay="100">
+                    <h3 class="font-bold text-white mb-4 text-sm uppercase tracking-wider flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-blue-500" aria-hidden="true"></span> Interface Frameworks
+                    </h3>
+                    <div class="flex flex-wrap gap-2 text-xs font-mono text-gray-400">
+                        <span class="bg-brand-dark px-2.5 py-1 rounded border border-gray-800">Tailwind CSS</span>
+                        <span class="bg-brand-dark px-2.5 py-1 rounded border border-gray-800">Bootstrap</span>
+                        <span class="bg-brand-dark px-2.5 py-1 rounded border border-gray-800">Three.js</span>
+                    </div>
+                </div>
+
+                <div class="bg-brand-card border border-gray-800/60 p-6 rounded-xl premium-glow" data-aos="fade-up" data-aos-delay="200">
+                    <h3 class="font-bold text-white mb-4 text-sm uppercase tracking-wider flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-purple-500" aria-hidden="true"></span> Ecosystems
+                    </h3>
+                    <div class="flex flex-wrap gap-2 text-xs font-mono text-gray-400">
+                        <span class="bg-brand-dark px-2.5 py-1 rounded border border-gray-800">React</span>
+                        <span class="bg-brand-dark px-2.5 py-1 rounded border border-gray-800">Next.js</span>
+                        <span class="bg-brand-dark px-2.5 py-1 rounded border border-gray-800">React Native</span>
+                        <span class="bg-brand-dark px-2.5 py-1 rounded border border-gray-800">Electron.js</span>
+                    </div>
+                </div>
+
+                <div class="bg-brand-card border border-gray-800/60 p-6 rounded-xl premium-glow" data-aos="fade-up" data-aos-delay="300">
+                    <h3 class="font-bold text-white mb-4 text-sm uppercase tracking-wider flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span> Backends & Data
+                    </h3>
+                    <div class="flex flex-wrap gap-2 text-xs font-mono text-gray-400">
+                        <span class="bg-brand-dark px-2.5 py-1 rounded border border-gray-800">Laravel</span>
+                        <span class="bg-brand-dark px-2.5 py-1 rounded border border-gray-800">Express.js</span>
+                        <span class="bg-brand-dark px-2.5 py-1 rounded border border-gray-800">Prisma ORM</span>
+                        <span class="bg-brand-dark px-2.5 py-1 rounded border border-gray-800">PostgreSQL</span>
+                        <span class="bg-brand-dark px-2.5 py-1 rounded border border-gray-800">MySQL</span>
+                        <span class="bg-brand-dark px-2.5 py-1 rounded border border-gray-800">MongoDB</span>
+                        <span class="bg-brand-dark px-2.5 py-1 rounded border border-gray-800">WordPress</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-24 max-w-5xl mx-auto px-6 relative z-10">
+        <div class="mb-14" data-aos="fade-up">
+            <span class="text-xs font-bold tracking-widest text-blue-500 uppercase block mb-1">Featured Projects</span>
+            <h2 class="text-3xl font-extrabold text-white">Proven Software Solutions</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-brand-card border border-gray-800/80 rounded-xl overflow-hidden flex flex-col justify-between premium-glow" data-aos="fade-up">
+                <div class="p-6">
+                    <span class="text-[10px] bg-amber-500/10 text-amber-400 border border-amber-500/20 px-2.5 py-1 rounded font-mono font-bold uppercase tracking-wider">Lightweight Web App</span>
+                    <h3 class="text-lg font-bold text-white mt-3 mb-2">no npm no problem</h3>
+                    <p class="text-gray-400 text-xs leading-relaxed">
+                        A responsive web application engineered entirely using pure, native languages. By dropping bulky, unnecessary packages, it maintains near-instant loading speeds, clean page markup, and absolute code security.
+                    </p>
+                </div>
+                <div class="p-6 bg-black/20 border-t border-gray-800/60 flex flex-wrap gap-2 text-[11px] font-mono text-gray-500">
+                    <span>Vanilla JS</span> • <span>Core PHP</span> • <span>Native DOM</span>
+                </div>
+            </div>
+
+            <div class="bg-brand-card border border-gray-800/80 rounded-xl overflow-hidden flex flex-col justify-between premium-glow" data-aos="fade-up" data-aos-delay="100">
+                <div class="p-6">
+                    <span class="text-[10px] bg-blue-500/10 text-blue-400 border border-blue-500/20 px-2.5 py-1 rounded font-mono font-bold uppercase tracking-wider">Frontend Tooling</span>
+                    <h3 class="text-lg font-bold text-white mt-3 mb-2">Custom JS Utility Framework</h3>
+                    <p class="text-gray-400 text-xs leading-relaxed">
+                        A lightweight rendering utility built directly over native JavaScript syntax rules. Implements simple state tracking and observer code to keep layouts fluid while keeping pages fully indexable by search engines.
+                    </p>
+                </div>
+                <div class="p-6 bg-black/20 border-t border-gray-800/60 flex flex-wrap gap-2 text-[11px] font-mono text-gray-500">
+                    <span>JavaScript</span> • <span>TypeScript</span> • <span>State Architecture</span>
+                </div>
+            </div>
+
+            <div class="bg-brand-card border border-gray-800/80 rounded-xl overflow-hidden flex flex-col justify-between premium-glow" data-aos="fade-up" data-aos-delay="200">
+                <div class="p-6">
+                    <span class="text-[10px] bg-purple-500/10 text-purple-400 border border-purple-500/20 px-2.5 py-1 rounded font-mono font-bold uppercase tracking-wider">UI Architecture</span>
+                    <h3 class="text-lg font-bold text-white mt-3 mb-2">Responsive Design Token System</h3>
+                    <p class="text-gray-400 text-xs leading-relaxed">
+                        An internal design asset framework engineered directly over layout primitives. Centralizes customizable layout tokens and variables for fast across-the-board aesthetic styling changes.
+                    </p>
+                </div>
+                <div class="p-6 bg-black/20 border-t border-gray-800/60 flex flex-wrap gap-2 text-[11px] font-mono text-gray-500">
+                    <span>Tailwind Utilities</span> • <span>CSS Tokens</span> • <span>User Experience</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="resume" class="py-24 bg-gradient-to-r from-blue-950/10 via-[#0A101E] to-indigo-950/10 border-t border-b border-gray-800/50 relative z-10">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/10 border border-blue-500/20 mb-6" data-aos="zoom-in">
+                <i class="far fa-file-pdf text-blue-400 text-xl" aria-hidden="true"></i>
+            </div>
+            <h2 class="text-3xl font-black text-white mb-4" data-aos="fade-up">Interested in My Professional Background?</h2>
+            <p class="text-gray-400 text-sm max-w-xl mx-auto mb-10 leading-relaxed" data-aos="fade-up" data-aos-delay="50">
+                Download my complete professional CV detailing my coding timelines, completed product launches, and previous engineering contracts.
+            </p>
+            
+            <div class="inline-flex flex-col sm:flex-row items-center gap-6 p-6 rounded-2xl bg-brand-card border border-gray-800 shadow-xl mx-auto" data-aos="fade-up" data-aos-delay="100">
+                <div class="flex items-center gap-4 text-left px-2">
+                    <div class="hidden sm:block text-2xl text-gray-500"><i class="fas fa-briefcase" aria-hidden="true"></i></div>
+                    <div>
+                        <div class="text-sm font-bold text-white">CM_Rashed_CV.pdf</div>
+                        <div class="text-xs text-gray-500">Format: PDF • Full Software Development Breakdown</div>
+                    </div>
+                </div>
+                <a href="your-cv-file.pdf" download="CM_Rashed_CV.pdf" class="w-full sm:w-auto bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-lg shadow-blue-500/20 group hover-target">
+                    Download CV <i class="fas fa-arrow-down transform group-hover:translate-y-0.5 transition-transform" aria-hidden="true"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-black/30 relative z-10 border-t border-gray-900">
+        <div class="max-w-5xl mx-auto px-6 py-14 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="text-center sm:text-left">
+                <div class="font-extrabold text-white tracking-wide">CM RASHED</div>
+                <p class="text-gray-500 text-xs mt-1">&copy; 2026 CM Rashed. All Professional Rights Reserved.</p>
+            </div>
+            <div>
+                <a href="https://wa.me/8801727594328" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-gray-900 hover:bg-gray-800 text-gray-300 hover:text-green-400 border border-gray-800 px-5 py-2.5 rounded-xl transition-all text-xs font-mono hover-target">
+                    <i class="fab fa-whatsapp text-green-500 text-base" aria-hidden="true"></i> Direct Link: +8801727594328
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ once: true, duration: 750 });
+
+        const cursorDot = document.getElementById('custom-cursor');
+        const cursorBlur = document.getElementById('custom-cursor-blur');
+        
+        if (cursorDot && cursorBlur) {
+            document.addEventListener('mousemove', (e) => {
+                cursorDot.style.left = e.clientX + 'px';
+                cursorDot.style.top = e.clientY + 'px';
+                cursorBlur.style.left = e.clientX + 'px';
+                cursorBlur.style.top = e.clientY + 'px';
+            });
+
+            const interactiveElements = document.querySelectorAll('.hover-target, a, button, input, [role="button"]');
+            interactiveElements.forEach(element => {
+                element.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+                element.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+            });
+        }
+
+        const container = document.getElementById('canvas-container');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.z = 5;
+
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        container.appendChild(renderer.domElement);
+
+        const particleCount = 100;
+        const geometry = new THREE.BufferGeometry();
+        const positions = new Float32Array(particleCount * 3);
+
+        for (let i = 0; i < particleCount * 3; i++) {
+            positions[i] = (Math.random() - 0.5) * 10;
+        }
+
+        geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+        const material = new THREE.PointsMaterial({
+            size: 0.035,
+            color: 0x2563EB, 
+            transparent: true,
+            opacity: 0.4,
+            blending: THREE.AdditiveBlending
+        });
+
+        const particleMesh = new THREE.Points(geometry, material);
+        scene.add(particleMesh);
+
+        let mouseX = 0, mouseY = 0;
+        document.addEventListener('mousemove', (e) => {
+            mouseX = (e.clientX / window.innerWidth) - 0.5;
+            mouseY = (e.clientY / window.innerHeight) - 0.5;
+        });
+
+        const clock = new THREE.Clock();
+        const animate = () => {
+            const elapsedTime = clock.getElapsedTime();
+            particleMesh.rotation.y = elapsedTime * 0.02;
+            particleMesh.rotation.x = elapsedTime * 0.01;
+            particleMesh.position.x = mouseX * 0.25;
+            particleMesh.position.y = -mouseY * 0.25;
+
+            renderer.render(scene, camera);
+            requestAnimationFrame(animate);
+        };
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+</html>
